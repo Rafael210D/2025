@@ -1,0 +1,230 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Dashboard - Magnum Opus</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: Arial, sans-serif;
+      background: #1b1b1b;
+      color: #e0e0e0;
+    }
+    header {
+      background-color: #2b2b2b;
+      padding: 20px;
+      text-align: center;
+    }
+    h1 {
+      margin: 0;
+      font-size: 2rem;
+    }
+    .section {
+      padding: 20px;
+      border-bottom: 1px solid #333;
+    }
+    .section h2 {
+      font-size: 1.5rem;
+      margin-bottom: 10px;
+    }
+    .ritual, .metric, .reflection {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 20px;
+    }
+    .card {
+      background-color: #2e2e2e;
+      padding: 15px;
+      border-radius: 10px;
+      flex: 1 1 200px;
+    }
+    .card h3 {
+      margin-top: 0;
+      font-size: 1.2rem;
+    }
+    .icon {
+      font-size: 2rem;
+      margin-bottom: 10px;
+    }
+    .nav {
+      display: flex;
+      flex-wrap: wrap;
+      justify-content: center;
+      align-items: center;
+      gap: 10px;
+    }
+    button, input, select, textarea {
+      font: inherit;
+      color: inherit;
+      background: #1b1b1b;
+      border: 1px solid #666;
+      border-radius: 6px;
+      padding: 8px;
+      box-sizing: border-box;
+      color-scheme: dark;
+    }
+    button { cursor: pointer; }
+    button:disabled { opacity: 0.4; cursor: default; }
+    :focus-visible { outline: 2px solid #d4af37; outline-offset: 2px; }
+    .metric input, .metric textarea, .reflection input, .reflection select, .reflection textarea { width: 100%; }
+    textarea { min-height: 90px; resize: vertical; }
+    label.card { cursor: pointer; border: 1px solid transparent; }
+    label.card:has(input:checked) { border-color: #d4af37; }
+    .card input[type="checkbox"] {
+      float: right;
+      width: 22px;
+      height: 22px;
+      margin: 0;
+      accent-color: #d4af37;
+      cursor: pointer;
+    }
+    progress { width: 100%; margin-top: 10px; accent-color: #d4af37; }
+    .status { color: #d4af37; }
+    .status:empty { display: none; }
+  </style>
+</head>
+<body>
+  <header>
+    <h1>🔱 Dashboard - Magnum Opus de Rafael</h1>
+    <p>"Correr é mais sobre compreender a si mesmo do que correr em si."</p>
+    <div class="nav">
+      <button type="button" id="anterior" aria-label="Dia anterior">◀</button>
+      <input type="date" id="data" aria-label="Dia exibido">
+      <button type="button" id="proximo" aria-label="Próximo dia">▶</button>
+      <button type="button" id="hoje">Hoje</button>
+    </div>
+    <p id="resumo" aria-live="polite"></p>
+    <p id="aviso" class="status" role="alert"></p>
+  </header>
+
+  <section class="section">
+    <h2>🌅 Ritual Matinal</h2>
+    <div class="ritual">
+      <label class="card"><input type="checkbox" data-dia="agua"><div class="icon">💧</div><h3>Aqua Permanens</h3><p>Beber água ao acordar.</p></label>
+      <label class="card"><input type="checkbox" data-dia="sonhos"><div class="icon">📓</div><h3>Diário de Sonhos</h3><p>Registrar símbolos e emoções.</p></label>
+      <label class="card"><input type="checkbox" data-dia="intencao"><div class="icon">🧠</div><h3>Intenção e Arquétipo</h3><p>Visualizar foco e arquétipo guia.</p></label>
+      <label class="card"><input type="checkbox" data-dia="ativacao"><div class="icon">🏋️‍♂️</div><h3>Ativação Corporal</h3><p>Alongamento ou Qi Gong.</p></label>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🌙 Ritual Noturno</h2>
+    <div class="ritual">
+      <label class="card"><input type="checkbox" data-dia="crepusculo"><div class="icon">📴</div><h3>Crepúsculo Digital</h3><p>Desconexão de telas.</p></label>
+      <label class="card"><input type="checkbox" data-dia="separatio"><div class="icon">📝</div><h3>Separatio</h3><p>Journaling com sombra e ouro do dia.</p></label>
+      <label class="card"><input type="checkbox" data-dia="gratidao"><div class="icon">🙏</div><h3>Gratidão</h3><p>Três aspectos positivos.</p></label>
+      <label class="card"><input type="checkbox" data-dia="purificacao"><div class="icon">🛁</div><h3>Purificação</h3><p>Banho simbólico e relaxamento.</p></label>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🔥 Transmutação da Libido</h2>
+    <div class="ritual">
+      <label class="card"><input type="checkbox" data-dia="observacao"><div class="icon">🌪️</div><h3>Observação do Impulso</h3><p>Respiração consciente e pausa simbólica.</p></label>
+      <label class="card"><input type="checkbox" data-dia="circulacao"><div class="icon">🔄</div><h3>Circulação Energética</h3><p>Órbita Microcósmica meditativa.</p></label>
+      <label class="card"><input type="checkbox" data-dia="sublimacao"><div class="icon">🎯</div><h3>Sublimação Criativa</h3><p>Trabalho profundo ou treino intencional.</p></label>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>📊 Métricas Semanais</h2>
+    <div class="metric">
+      <div class="card"><h3>Km Corridos</h3><p>Meta: 20km</p><input type="number" min="0" step="any" inputmode="decimal" data-semana="km" data-meta="20" aria-label="Km corridos na semana"><progress max="20" value="0" aria-label="Progresso: Km corridos na semana"></progress></div>
+      <div class="card"><h3>Treinos</h3><p>Meta: 3 sessões de musculação</p><input type="number" min="0" step="1" inputmode="decimal" data-semana="treinos" data-meta="3" aria-label="Treinos na semana"><progress max="3" value="0" aria-label="Progresso: Treinos na semana"></progress></div>
+      <div class="card"><h3>Blocos de Foco</h3><p>Meta: 5 Pomodoros/dia</p><input type="number" min="0" step="1" inputmode="decimal" data-dia="pomodoros" data-meta="5" aria-label="Pomodoros no dia"><progress max="5" value="0" aria-label="Progresso: Pomodoros no dia"></progress></div>
+      <div class="card"><h3>Hábitos Evitados</h3><p>Controle de consumo e dispersão.</p><textarea data-semana="habitos" aria-label="Hábitos evitados na semana"></textarea></div>
+    </div>
+  </section>
+
+  <section class="section">
+    <h2>🪞 Reflexão Arquetípica</h2>
+    <div class="reflection">
+      <div class="card"><h3>Arquétipo Dominante</h3><p>Ex: Guerreiro, Mago, Sombra, Sábio</p><input type="text" data-semana="arquetipo" aria-label="Arquétipo dominante da semana"></div>
+      <div class="card"><h3>Estágio Alquímico</h3><p>Nigredo, Albedo, Citrinitas ou Rubedo?</p><select data-semana="estagio" aria-label="Estágio alquímico da semana"><option value="">Escolher…</option><option>Nigredo</option><option>Albedo</option><option>Citrinitas</option><option>Rubedo</option></select></div>
+      <div class="card"><h3>Integração da Sombra</h3><p>O que ela revelou esta semana?</p><textarea data-semana="sombra" aria-label="Integração da sombra na semana"></textarea></div>
+    </div>
+  </section>
+
+  <script>
+    // Tudo fica no localStorage deste navegador: { dias: {data: {...}}, semanas: {segunda-feira: {...}} }
+    const CHAVE = 'magnum-opus';
+    const $ = id => document.getElementById(id);
+    const campos = document.querySelectorAll('[data-dia], [data-semana]');
+    const rituais = document.querySelectorAll('input[type="checkbox"]');
+
+    // Datas no fuso local (toISOString usaria UTC e viraria o dia às 21h no Brasil).
+    const iso = d => [d.getFullYear(), String(d.getMonth() + 1).padStart(2, '0'), String(d.getDate()).padStart(2, '0')].join('-');
+    const somar = (dia, n) => { const d = new Date(dia + 'T12:00'); d.setDate(d.getDate() + n); return iso(d); };
+    const segunda = dia => somar(dia, -((new Date(dia + 'T12:00').getDay() + 6) % 7));
+    const curta = dia => dia.slice(8) + '/' + dia.slice(5, 7);
+
+    let hoje = iso(new Date());
+    let atual = hoje;
+
+    function ler() {
+      try {
+        const d = JSON.parse(localStorage.getItem(CHAVE)) || {};
+        return { dias: d.dias || {}, semanas: d.semanas || {} };
+      } catch { return { dias: {}, semanas: {} }; }
+    }
+
+    const local = campo => campo.dataset.dia
+      ? ['dias', atual, campo.dataset.dia]
+      : ['semanas', segunda(atual), campo.dataset.semana];
+
+    function atualizar() {
+      const feitos = [...rituais].filter(r => r.checked).length;
+      const seg = segunda(atual);
+      $('resumo').textContent = `${feitos} de ${rituais.length} rituais no dia · semana de ${curta(seg)} a ${curta(somar(seg, 6))}`;
+      document.querySelectorAll('[data-meta]').forEach(c => {
+        c.nextElementSibling.value = Math.min(Math.max(Number(c.value) || 0, 0), Number(c.dataset.meta));
+      });
+    }
+
+    function mostrar(dia) {
+      atual = dia > hoje ? hoje : dia;
+      $('data').value = atual;
+      $('data').max = hoje;
+      $('proximo').disabled = $('hoje').disabled = atual === hoje;
+      const dados = ler();
+      campos.forEach(c => {
+        const [grupo, periodo, nome] = local(c);
+        const valor = dados[grupo][periodo]?.[nome];
+        if (c.type === 'checkbox') c.checked = !!valor;
+        else c.value = valor ?? '';
+      });
+      atualizar();
+    }
+
+    campos.forEach(c => c.addEventListener('input', () => {
+      const dados = ler();
+      const [grupo, periodo, nome] = local(c);
+      (dados[grupo][periodo] ??= {})[nome] = c.type === 'checkbox' ? c.checked : c.value;
+      try {
+        localStorage.setItem(CHAVE, JSON.stringify(dados));
+        $('aviso').textContent = '';
+      } catch {
+        $('aviso').textContent = 'Não foi possível salvar neste navegador.';
+      }
+      atualizar();
+    }));
+
+    $('anterior').onclick = () => mostrar(somar(atual, -1));
+    $('proximo').onclick = () => mostrar(somar(atual, 1));
+    $('hoje').onclick = () => mostrar(hoje);
+    $('data').onchange = e => mostrar(e.target.value || hoje);
+
+    // Página deixada aberta de um dia para o outro, ou alterada em outra aba.
+    document.addEventListener('visibilitychange', () => {
+      if (document.hidden) return;
+      const estavaEmHoje = atual === hoje;
+      hoje = iso(new Date());
+      mostrar(estavaEmHoje ? hoje : atual);
+    });
+    window.addEventListener('storage', () => mostrar(atual));
+
+    mostrar(hoje);
+  </script>
+</body>
+</html>
